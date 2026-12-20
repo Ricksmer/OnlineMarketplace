@@ -1,34 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Online Marketplace System</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Marketplace — Shop &amp; Sell Remotely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #0b5ed7;
+      --blue-dark: #094bb0;
+      --blue-soft: #eef4ff;
+      --ink: #0f172a;
+      --muted: #526077;
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --border: #e2e8f4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    .navbar {
+      background: var(--blue);
+      color: #fff;
+      padding: 14px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(11, 94, 215, 0.18);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.12); }
+    .nav-btn {
+      background: #fff;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 18px;
+      border-radius: 8px;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 32px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 52px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07);
+    }
+    .hero-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .hero-card-title { font-weight: 700; font-size: 0.95rem; }
+    .badge-live {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .role-list { display: grid; gap: 12px; }
+    .role-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .role-item strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .role-item span { font-size: 0.82rem; color: var(--muted); }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .cat-card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .cat-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
 <body>
+  <nav class="navbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">OM</span>
+      <span>Online Marketplace</span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-link" href="#categories">Categories</a>
+      <a class="nav-link" href="register.php">Create Account</a>
+      <a class="nav-btn" href="login.php">Log In</a>
+    </div>
+  </nav>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-logo">a
-            <img src="images/event-logo.svg" alt="Logo">
-            <span>Online Marketplace</span>
-        </div>
-
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-
-            <li><a href="#">About</a></li>
-            <li><a href="login.php" class="nav-login">Login</a></li>
-        </ul>
-    </nav>
-
-    <!-- Hero Section -->
+  <main class="container">
     <section class="hero">
-        <h1>Visit the Market from your comfort.</h1>
-        <p>Add, order, and buy products remotely.</p>
-        <a href="login.php" class="btn">Get Started</a>
+      <div>
+        <span class="pill">PHP · MySQL · Role-Based Commerce</span>
+        <h1>Visit the market from your comfort.</h1>
+        <p class="lead">
+          Browse curated products across Electronics, Clothing, Home &amp; Living, and Sports,
+          manage your shopping cart in real time, or register as a seller to publish inventory and track orders.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="login.php">Log In to Market →</a>
+          <a class="btn btn-outline" href="register.php">Register New Account</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-head">
+          <span class="hero-card-title">Multi-Role Platform</span>
+          <span class="badge-live">Buyer · Seller · Admin</span>
+        </div>
+        <div class="role-list">
+          <div class="role-item">
+            <strong>Buyer Storefront &amp; Cart</strong>
+            <span>Search live catalogs, filter by category, add to cart, and track order fulfillment.</span>
+          </div>
+          <div class="role-item">
+            <strong>Seller Inventory Hub</strong>
+            <span>Create product listings, adjust stock counts, and monitor incoming customer orders.</span>
+          </div>
+          <div class="role-item">
+            <strong>Session-Secured Accounts</strong>
+            <span>Dedicated login, logout, and role-gated dashboards backed by relational MySQL schemas.</span>
+          </div>
+        </div>
+      </aside>
     </section>
 
+    <section id="categories" class="cat-grid">
+      <article class="cat-card">
+        <span class="cat-tag">Electronics</span>
+        <h3>Desk &amp; Audio Gear</h3>
+        <p>Mechanical keyboards, wireless headphones, and study essentials ready to ship.</p>
+      </article>
+      <article class="cat-card">
+        <span class="cat-tag">Clothing</span>
+        <h3>Everyday Apparel</h3>
+        <p>Minimalist linen overshirts, canvas commuter backpacks, and daily wear.</p>
+      </article>
+      <article class="cat-card">
+        <span class="cat-tag">Home &amp; Living</span>
+        <h3>Studio &amp; Brew</h3>
+        <p>Ceramic espresso sets, architect lamps, and clean workspace upgrades.</p>
+      </article>
+      <article class="cat-card">
+        <span class="cat-tag">Sports &amp; Care</span>
+        <h3>Active Essentials</h3>
+        <p>Insulated trail bottles, daily skincare, and outdoor lifestyle gear.</p>
+      </article>
+    </section>
+  </main>
 </body>
 </html>
-
